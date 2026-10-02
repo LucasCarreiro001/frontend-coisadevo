@@ -7,10 +7,7 @@ const isLocal =
   window.location.hostname === "127.0.0.1" || 
   window.location.hostname === "";
 
-const API_URL = isLocal
-  ? "http://127.0.0.1:8000"
-  : "https://SEU-APP-NO-RAILWAY.up.railway.app";
-
+const API_URL = "https://backend-coisadevo-production.up.railway.app";
 let token = localStorage.getItem("token");
 let categoriaAtual = null;
 let produtoSelecionado = null;
