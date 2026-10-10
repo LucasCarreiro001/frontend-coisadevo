@@ -103,26 +103,12 @@ async function fazerLogin() {
 
   limparErro("login-erro");
 
-  const formData = new URLSearchParams();
-  formData.append("username", email);
-  formData.append("password", senha);
-
   try {
-    const response = await fetch(`${API_URL}/login`, {
+    const data = await apiFetch("/login", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded"
-      },
-      body: formData
+      body: JSON.stringify({ email, senha })
     });
 
-    if (!response.ok) {
-      const erroDado = await response.json().catch(() => ({}));
-      mostrarErro("login-erro", erroDado.detail || "E-mail ou senha incorretos.");
-      return;
-    }
-
-    const data = await response.json();
     token = data.access_token;
     localStorage.setItem("token", data.access_token);
 
@@ -131,7 +117,7 @@ async function fazerLogin() {
 
   } catch (error) {
     console.error("Erro na requisição:", error);
-    mostrarErro("login-erro", "Não foi possível conectar ao servidor.");
+    mostrarErro("login-erro", error.message || "Não foi possível conectar ao servidor.");
   }
 }
 
