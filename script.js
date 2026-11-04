@@ -384,6 +384,21 @@ document.getElementById("form-cadastrar-produto")?.addEventListener("submit", as
     categoria: document.getElementById("prod-categoria").value
   };
 
+/* ==========================================================
+   CONTROLE DA TELA DE CADASTRO DE USUÁRIO
+   ========================================================== */
+
+// Clicou no botão do header para abrir o cadastro de usuário
+document.getElementById("btn-abrir-cad-usuario")?.addEventListener("click", () => {
+  document.getElementById("form-cadastrar-usuario")?.reset();
+  mostrarView("cadastro-usuario-view");
+});
+
+// Botão voltar da tela de cadastro de usuário
+document.getElementById("btn-voltar-cadastro-usuario")?.addEventListener("click", () => {
+  mostrarView("categorias-view");
+});
+
   try {
     const novoProduto = await apiFetch("/produtos", {
       method: "POST",
