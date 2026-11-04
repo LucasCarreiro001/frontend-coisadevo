@@ -127,7 +127,15 @@ async function fazerLogin() {
 document.querySelectorAll(".tile-categoria").forEach(tile => {
   tile.addEventListener("click", () => {
     categoriaAtual = tile.dataset.categoria;
-    const nomesLegiveis = { padaria: "Padaria", confeitaria: "Confeitaria", bebidas: "Bebidas", comidas: "Comidas" };
+    const nomesLegiveis = {
+  cozinha: "Cozinha",
+  bebidas: "Bebidas",
+  sobremesas: "Sobremesas",
+  padaria: "Padaria",
+  confeitaria: "Confeitaria",
+  pizzaria: "Pizzaria",
+  estoque: "Estoque"
+};
     document.getElementById("titulo-categoria").textContent = nomesLegiveis[categoriaAtual] || categoriaAtual;
     document.getElementById("input-busca").value = "";
     carregarProdutosPorCategoria(categoriaAtual);
