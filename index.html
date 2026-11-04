@@ -21,8 +21,8 @@
       <!-- Botão visível para todos os logados -->
       <button id="btn-abrir-cad-produto">+ Novo Produto</button>
 
-      <!-- Botão que só o admin deve ver (pode ocultar com CSS usando display: none por padrão) -->
-      <button id="btn-abrir-cad-usuario" style="display: none;">+ Novo Usuário</button>
+      <!-- Botão para cadastrar novo usuário -->
+      <button id="btn-abrir-cad-usuario">+ Novo Usuário</button>
     </div>
   </header>
 
@@ -208,10 +208,13 @@
         <div class="campo">
           <label>Categoria</label>
           <select id="prod-categoria" required>
+            <option value="cozinha">Cozinha</option>
+            <option value="bebidas">Bebidas</option>
+            <option value="sobremesas">Sobremesas</option>
             <option value="padaria">Padaria</option>
             <option value="confeitaria">Confeitaria</option>
-            <option value="bebidas">Bebidas</option>
-            <option value="comidas">Comidas</option>
+            <option value="pizzaria">Pizzaria</option>
+            <option value="estoque">Estoque</option>
           </select>
         </div>
 
