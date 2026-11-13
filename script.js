@@ -426,6 +426,48 @@ document.getElementById("btn-voltar-cadastro-usuario")?.addEventListener("click"
   }
 });
 
+/* ==========================================================
+   CONTROLO DA TELA DE CADASTRO DE USUÁRIO
+   ========================================================== */
+
+// 1. Abre a tela de cadastro de usuário ao clicar no botão do header
+document.getElementById("btn-abrir-cad-usuario")?.addEventListener("click", () => {
+  document.getElementById("form-cadastrar-usuario")?.reset();
+  mostrarView("cadastro-usuario-view");
+});
+
+// 2. Botão de voltar da tela de cadastro de usuário para as categorias
+document.getElementById("btn-voltar-cadastro-usuario")?.addEventListener("click", () => {
+  mostrarView("categorias-view");
+});
+
+// 3. Submissão do formulário de criação de usuário
+document.getElementById("form-cadastrar-usuario")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const usuarioDados = {
+    nome: document.getElementById("user-nome").value.trim(),
+    email: document.getElementById("user-email").value.trim(),
+    senha: document.getElementById("user-senha").value.trim(),
+    cargo: document.getElementById("user-cargo").value
+  };
+
+  try {
+    const novoUsuario = await apiFetch("/usuarios", {
+      method: "POST",
+      body: JSON.stringify(usuarioDados)
+    });
+
+    alert(`Usuário "${novoUsuario.nome}" criado com sucesso!`);
+    document.getElementById("form-cadastrar-usuario").reset();
+    mostrarView("categorias-view");
+
+  } catch (erro) {
+    console.error("Erro ao cadastrar usuário:", erro);
+    alert("Erro ao cadastrar usuário: " + (erro.message || "Verifique se tem permissão de administrador."));
+  }
+});
+
 // Botão de Logout
 document.getElementById("btn-sair")?.addEventListener("click", () => {
   token = null;
